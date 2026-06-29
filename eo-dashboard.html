@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Divisi Komunitas - Festation Collective</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .eo-dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 992px) {
+      .eo-dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon"><i class="ri-team-fill"></i></div>
+        <span>FEST<span class="gradient-text">ATION</span></span>
+        <span class="brand-tag">COMMUNITY</span>
+      </a>
+
+      <button class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+        <i class="ri-menu-4-line"></i>
+      </button>
+
+      <div class="nav-links-wrapper">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><i class="ri-compass-3-line"></i> Agenda</a></li>
+          <li><a href="eo-dashboard.html" class="nav-link active"><i class="ri-dashboard-3-line"></i> Dashboard Divisi</a></li>
+          <li><a href="admin-dashboard.html" class="nav-link"><i class="ri-shield-user-line"></i> Pengurus</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div class="role-switcher">
+            <button class="role-btn" data-role="customer">Member</button>
+            <button class="role-btn active" data-role="organizer">Host Divisi</button>
+            <button class="role-btn" data-role="admin">Admin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding: 2.5rem 0 5rem;">
+    <div class="container">
+      
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.2rem; flex-wrap: wrap; gap: 1.2rem;">
+        <div>
+          <h2 style="font-size: 2.2rem;">DASHBOARD PENGELOLA DIVISI <span class="gradient-text">(HOST EVENT)</span></h2>
+          <p style="color: var(--text-muted); font-size: 1rem;">Kelola pass member, registrasi NFC VIP, tentukan radius presensi, & validasi gate venue.</p>
+        </div>
+        <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+          <button class="btn btn-secondary" data-modal-target="createEventModal"><i class="ri-add-line"></i> Ajukan Event Baru</button>
+          <button class="btn btn-primary" data-modal-target="nfcRegisterModal"><i class="ri-rfid-line"></i> Registrasi NFC VIP</button>
+          <button class="btn btn-cyan" data-modal-target="scannerHubModal"><i class="ri-qr-scan-2-line"></i> Gate Presensi Hub</button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+        <div class="glass-card" style="border-color: var(--accent-purple); box-shadow: 6px 6px 0px #000;">
+          <div style="font-size: 0.85rem; color: var(--text-muted); font-family: 'Oswald'; text-transform: uppercase; margin-bottom: 0.4rem;">TOTAL KONTRIBUSI TIKET</div>
+          <div style="font-size: 2rem; font-weight: 900; color: var(--accent-cyan); font-family: 'Oswald';" id="statRevenue">Rp 1.505.000</div>
+          <div style="font-size: 0.8rem; color: var(--accent-lime); margin-top: 0.4rem; font-weight: 700;"><i class="ri-arrow-up-line"></i> +14.2% dari minggu lalu</div>
+        </div>
+
+        <div class="glass-card" style="border-color: var(--primary); box-shadow: 6px 6px 0px #000;">
+          <div style="font-size: 0.85rem; color: var(--text-muted); font-family: 'Oswald'; text-transform: uppercase; margin-bottom: 0.4rem;">PASS MEMBER TERJUAL</div>
+          <div style="font-size: 2rem; font-weight: 900; color: var(--primary); font-family: 'Oswald';" id="statTicketsSold">2 PASS</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem;">Kuota tersisa: 14,998</div>
+        </div>
+
+        <div class="glass-card" style="border-color: var(--accent-lime); box-shadow: 6px 6px 0px #000;">
+          <div style="font-size: 0.85rem; color: var(--text-muted); font-family: 'Oswald'; text-transform: uppercase; margin-bottom: 0.4rem;">PESERTA CHECK-IN</div>
+          <div style="font-size: 2rem; font-weight: 900; color: var(--accent-lime); font-family: 'Oswald';" id="statCheckins">1 / 2</div>
+          <div style="font-size: 0.8rem; color: var(--accent-lime); margin-top: 0.4rem; font-weight: 700;">Web NFC & Geolocation Active</div>
+        </div>
+      </div>
+
+      <div class="eo-dashboard-grid">
+        
+        <div style="display: flex; flex-direction: column; gap: 2rem;">
+          
+          <div class="glass-card" style="border-color: var(--accent-cyan);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem;">
+              <h3 style="font-size: 1.4rem;"><i class="ri-map-pin-user-line" style="color: var(--accent-yellow);"></i> EVENT DIKELOLA & KONFIGURASI RADIUS PRESENSI</h3>
+            </div>
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Judul Event Komunitas</th>
+                    <th>Lokasi Venue</th>
+                    <th>Radius Check-In</th>
+                    <th>Status Pengurus</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="eoEventsTable">
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass-card" style="border-color: var(--primary);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem; flex-wrap: wrap; gap: 0.8rem;">
+              <h3 style="font-size: 1.4rem;"><i class="ri-rfid-line" style="color: var(--accent-cyan);"></i> DAFTAR PESERTA VIP & KARTU NFC TERDAFTAR</h3>
+              <button class="btn btn-secondary btn-sm" data-modal-target="nfcRegisterModal"><i class="ri-add-circle-line"></i> Pair Kartu Baru</button>
+            </div>
+            <div class="table-responsive">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Peserta VIP Member</th>
+                    <th>Kode Pesanan</th>
+                    <th>Nomor Kursi</th>
+                    <th>NFC Tag ID</th>
+                    <th>Status Pairing</th>
+                  </tr>
+                </thead>
+                <tbody id="vipNfcTable">
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <div>
+          <div class="glass-card" style="border-color: var(--accent-purple);">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; border-bottom: 2px dashed var(--glass-border); padding-bottom: 0.8rem;">
+              <h3 style="font-size: 1.3rem;"><i class="ri-broadcast-line" style="color: var(--primary); animation: nfcPulse 1.8s infinite;"></i> REAL-TIME SSE STREAM</h3>
+              <span class="badge badge-ongoing" style="font-size: 0.75rem;">LIVE SSE ENGINE</span>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem;">
+              Notifikasi push otomatis dari Server Sent Events saat ada registrasi NFC, presensi Geolocation, atau registrasi pass baru.
+            </p>
+
+            <div class="sse-feed-container" id="sseFeedList">
+              <div class="sse-item">
+                <i class="ri-rfid-fill" style="color: var(--accent-lime); font-size: 1.3rem;"></i>
+                <div>
+                  <div style="font-weight: 700; font-size: 0.9rem; font-family: 'Oswald'; color: #fff;">Registrasi NFC VIP Berhasil</div>
+                  <div style="font-size: 0.85rem; color: var(--text-muted);">Budi Santoso dipasangkan dengan NFC-TAG-VIP-8891.</div>
+                  <div style="font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 0.2rem;">Baru saja</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Create Event Modal -->
+  <div class="modal-overlay" id="createEventModal">
+    <div class="modal-card" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.5rem;">FORM AJUKAN EVENT KOLEKTIF</h3>
+        <button class="modal-close"><i class="ri-close-line"></i></button>
+      </div>
+
+      <form id="createEventForm">
+        <div class="form-group">
+          <label class="form-label">Judul Event Komunitas</label>
+          <input type="text" id="newEvtTitle" class="form-control" placeholder="Contoh: Jazz Night Festival 2026" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Kategori Event</label>
+            <select class="form-control" style="background: var(--bg-surface-elevated); color:#fff;">
+              <option>Konser Komunitas</option>
+              <option>Pameran Seni</option>
+              <option>Workshop GameDev</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kapasitas Total</label>
+            <input type="number" class="form-control" value="1000" required>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-surface); border: 2px solid var(--accent-cyan); padding: 1.2rem; border-radius: var(--border-radius-sm); margin-bottom: 1.4rem; box-shadow: 4px 4px 0px #000;">
+          <h4 style="font-size: 1rem; color: var(--accent-yellow); margin-bottom: 1rem; font-family: 'Oswald'; text-transform: uppercase;"><i class="ri-map-pin-range-line"></i> Pengaturan Geolocation & Batas Radius Presensi</h4>
+          <div class="form-group">
+            <label class="form-label">Nama Venue & Alamat Lokasi</label>
+            <input type="text" id="newEvtVenue" class="form-control" placeholder="Nama gedung / stadion..." value="Istora Senayan, Jakarta" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Koordinat (Latitude, Longitude)</label>
+              <input type="text" id="newEvtCoords" class="form-control" value="-6.2158, 106.8044" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Batas Radius Check-In (Meter)</label>
+              <input type="number" id="newEvtRadius" class="form-control" value="200" placeholder="contoh: 200" required>
+              <span style="font-size: 0.75rem; color: var(--text-muted);">Jarak maksimal peserta dari venue untuk validasi.</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">KIRIM VERIFIKASI PENGURUS</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Registrasi NFC VIP -->
+  <div class="modal-overlay" id="nfcRegisterModal">
+    <div class="modal-card" style="max-width: 520px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.5rem;"><i class="ri-rfid-line" style="color: var(--primary);"></i> REGISTRASI KARTU NFC PESERTA VIP</h3>
+        <button class="modal-close"><i class="ri-close-line"></i></button>
+      </div>
+      
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.4rem;">
+        Pilih pass VIP member dan dekatkan fisik kartu NFC ke perangkat untuk melakukan registrasi (pairing ID kartu).
+      </p>
+
+      <form id="nfcRegisterForm">
+        <div class="form-group">
+          <label class="form-label">Pilih Peserta VIP (Member Terdaftar)</label>
+          <select id="nfcSelectOrder" class="form-control" style="background: var(--bg-surface-elevated); color:#fff;">
+          </select>
+        </div>
+
+        <div style="background: var(--bg-surface); border: 3px dashed var(--accent-cyan); padding: 1.8rem; border-radius: var(--border-radius-md); text-align: center; margin-bottom: 1.5rem; box-shadow: 4px 4px 0px #000;">
+          <div class="nfc-card-wave" style="margin: 0 auto 1rem; width: 80px; height: 80px; font-size: 2.2rem;">
+            <i class="ri-rfid-fill"></i>
+          </div>
+          <div style="font-weight: 700; font-size: 1.1rem; margin-bottom: 0.3rem; font-family: 'Oswald'; text-transform: uppercase;">TAP KARTU NFC SEKARANG</div>
+          <div style="font-size: 0.85rem; color: var(--text-muted);" id="scannedNfcTagDisplay">Menunggu sinyal NDEF Web NFC...</div>
+        </div>
+
+        <button type="button" class="btn btn-cyan" id="btnSimulateNfcScan" style="width: 100%; margin-bottom: 1rem;">
+          <i class="ri-wireless-charging-line"></i> SIMULASIKAN TAP KARTU (ID: NFC-TAG-VIP-8891)
+        </button>
+
+        <button type="submit" class="btn btn-primary" id="btnSaveNfcPairing" style="width: 100%;" disabled>
+          <i class="ri-save-line"></i> SIMPAN PAIRING KARTU NFC
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gate Check-In Hub Modal -->
+  <div class="modal-overlay" id="scannerHubModal">
+    <div class="modal-card" style="max-width: 580px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.5rem;"><i class="ri-qr-scan-2-line" style="color: var(--accent-cyan);"></i> GATE PRESENSI HUB KOLEKTIF</h3>
+        <button class="modal-close"><i class="ri-close-line"></i></button>
+      </div>
+
+      <div style="display: flex; gap: 0.8rem; margin-bottom: 1.5rem; background: #000; padding: 0.4rem; border-radius: var(--border-radius-sm); border: 2px solid var(--accent-yellow);">
+        <button class="btn btn-secondary btn-sm scan-tab-btn active" data-tab="camera" style="flex-grow: 1;"><i class="ri-camera-lens-line"></i> Kamera QR / Barcode</button>
+        <button class="btn btn-secondary btn-sm scan-tab-btn" data-tab="nfc" style="flex-grow: 1;"><i class="ri-rfid-line"></i> Validasi Web NFC</button>
+      </div>
+
+      <div id="cameraScanTab" class="scan-tab-content">
+        <div class="scanner-viewport">
+          <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80" class="scanner-video-sim">
+          <div class="scanner-laser"></div>
+          <div style="position: absolute; color: #fff; text-align: center; font-size: 0.85rem; background: rgba(0,0,0,0.8); padding: 0.5rem 1.2rem; border-radius: 20px; font-family: 'Oswald'; text-transform: uppercase; border: 1px solid var(--accent-cyan);">
+            ARAHKAN KAMERA KE QR CODE TIKET MEMBER
+          </div>
+        </div>
+        
+        <button class="btn btn-cyan" id="simScanSuccessBtn" style="width: 100%; margin-top: 1.4rem;">
+          <i class="ri-qr-code-line"></i> SIMULASIKAN SCAN QR SUKSES (QR-FEST-8891-A04)
+        </button>
+      </div>
+
+      <div id="nfcScanTab" class="scan-tab-content" style="display: none; text-align: center; padding: 1rem 0;">
+        <div style="display: flex; justify-content: center; margin-bottom: 1.4rem;">
+          <div class="nfc-card-wave">
+            <i class="ri-rfid-fill"></i>
+          </div>
+        </div>
+        <h4 style="margin-bottom: 0.4rem; font-size: 1.2rem;">DEKATKAN KARTU NFC TERDAFTAR KE GATE</h4>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.4rem;">
+          Sistem akan mencocokkan ID NFC Tag dengan database member terdaftar.
+        </p>
+
+        <button class="btn btn-primary" id="simNfcSuccessBtn" style="width: 100%;">
+          <i class="ri-check-line"></i> SIMULASIKAN TAP NFC VALID (NFC-TAG-VIP-8891)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  
+  <script>
+    let tempScannedNfcId = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderEoEvents();
+      renderVipNfcTable();
+      populateNfcOrderSelect();
+
+      window.addEventListener('festation_sse_update', (e) => {
+        const item = e.detail;
+        const html = `
+          <div class="sse-item">
+            <i class="${item.type==='purchase'?'ri-shopping-bag-3-fill':'ri-checkbox-circle-fill'}" style="color: ${item.type==='purchase'?'var(--accent-lime)':'var(--accent-cyan)'}; font-size: 1.3rem;"></i>
+            <div>
+              <div style="font-weight: 700; font-size: 0.9rem; font-family: 'Oswald'; color: #fff;">${item.title}</div>
+              <div style="font-size: 0.85rem; color: var(--text-muted);">${item.message}</div>
+              <div style="font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 0.2rem;">${item.timestamp}</div>
+            </div>
+          </div>
+        `;
+        $('#sseFeedList').prepend(html);
+      });
+
+      $('.scan-tab-btn').on('click', function() {
+        $('.scan-tab-btn').removeClass('active');
+        $(this).addClass('active');
+        const tab = $(this).data('tab');
+        $('.scan-tab-content').hide();
+        if (tab === 'camera') $('#cameraScanTab').show();
+        else $('#nfcScanTab').show();
+      });
+
+      $('#simScanSuccessBtn').on('click', () => {
+        validateCheckIn('QR Code Camera');
+      });
+
+      $('#simNfcSuccessBtn').on('click', () => {
+        validateCheckIn('Web NFC API (Kartu Terdaftar)');
+      });
+
+      $('#btnSimulateNfcScan').on('click', () => {
+        tempScannedNfcId = 'NFC-TAG-VIP-8891';
+        $('#scannedNfcTagDisplay').html(`<span style="color: var(--accent-lime); font-weight: 700;">ID Terdeteksi: ${tempScannedNfcId}</span>`);
+        $('#btnSaveNfcPairing').prop('disabled', false);
+        FestationApp.showToast('Sinyal NFC Terbaca! Klik simpan pairing.');
+      });
+
+      $('#nfcRegisterForm').on('submit', (e) => {
+        e.preventDefault();
+        const selectedOrderCode = $('#nfcSelectOrder').val();
+        const ord = FestationApp.state.orders.find(o => o.order_code === selectedOrderCode);
+        if (ord && tempScannedNfcId) {
+          ord.nfc_card_id = tempScannedNfcId;
+          localStorage.setItem('festation_orders', JSON.stringify(FestationApp.state.orders));
+          renderVipNfcTable();
+          $('#nfcRegisterModal').removeClass('active');
+          FestationApp.showToast(`Berhasil mendaftarkan Kartu NFC ${tempScannedNfcId} untuk ${ord.user_name}!`);
+        }
+      });
+
+      $('#createEventForm').on('submit', (e) => {
+        e.preventDefault();
+        const newEvt = {
+          id: Date.now(),
+          organizer_id: 2,
+          category: 'Konser Komunitas',
+          title: $('#newEvtTitle').val(),
+          slug: 'event-baru',
+          description: 'Event komunitas baru didaftarkan.',
+          venue_name: $('#newEvtVenue').val(),
+          venue_address: $('#newEvtVenue').val(),
+          latitude: parseFloat($('#newEvtCoords').val().split(',')[0]),
+          longitude: parseFloat($('#newEvtCoords').val().split(',')[1]),
+          checkin_radius_meters: parseInt($('#newEvtRadius').val()) || 200,
+          start_date: '2026-11-20 19:00',
+          end_date: '2026-11-20 23:00',
+          capacity: 1000,
+          is_seat_map: false,
+          status: 'pending',
+          featured_image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=80',
+          price_start: 250000
+        };
+
+        FestationApp.state.events.unshift(newEvt);
+        localStorage.setItem('festation_events', JSON.stringify(FestationApp.state.events));
+        renderEoEvents();
+        $('#createEventModal').removeClass('active');
+        FestationApp.showToast('Event baru dengan batas radius berhasil dibuat & dikirim ke Admin!');
+      });
+    });
+
+    function validateCheckIn(method) {
+      if (FestationApp.state.orders.length > 0) {
+        FestationApp.state.orders[0].is_used = true;
+        FestationApp.state.orders[0].checkin_method = method;
+        localStorage.setItem('festation_orders', JSON.stringify(FestationApp.state.orders));
+      }
+      
+      $('#statCheckins').text('2 / 2');
+      $('#scannerHubModal').removeClass('active');
+      FestationApp.showToast(`Check-In VALID via ${method}! Peserta dipersilakan masuk.`);
+    }
+
+    function renderEoEvents() {
+      const table = $('#eoEventsTable');
+      table.empty();
+
+      FestationApp.state.events.forEach(evt => {
+        const tr = `
+          <tr>
+            <td><strong>${evt.title}</strong></td>
+            <td>${evt.venue_name}</td>
+            <td><span class="badge badge-ongoing" style="font-size: 0.85rem;"><i class="ri-radar-line"></i> ${evt.checkin_radius_meters || 200} Meter</span></td>
+            <td><span class="badge ${evt.status==='verified'?'badge-verified':'badge-pending'}">${evt.status}</span></td>
+            <td>
+              <button class="btn btn-secondary btn-sm" onclick="updateRadiusPrompt(${evt.id})"><i class="ri-edit-line"></i> Ubah Radius</button>
+            </td>
+          </tr>
+        `;
+        table.append(tr);
+      });
+    }
+
+    function updateRadiusPrompt(evtId) {
+      const evt = FestationApp.state.events.find(e => e.id === evtId);
+      if (!evt) return;
+      const newRad = prompt(`Ubah Batas Radius Check-In (Meter) untuk "${evt.title}":`, evt.checkin_radius_meters || 200);
+      if (newRad !== null && !isNaN(newRad)) {
+        evt.checkin_radius_meters = parseInt(newRad);
+        localStorage.setItem('festation_events', JSON.stringify(FestationApp.state.events));
+        renderEoEvents();
+        FestationApp.showToast(`Batas radius check-in berhasil diperbarui menjadi ${newRad} Meter!`);
+      }
+    }
+
+    function renderVipNfcTable() {
+      const tbody = $('#vipNfcTable');
+      tbody.empty();
+
+      const orders = FestationApp.state.orders;
+      orders.forEach(ord => {
+        const tr = `
+          <tr>
+            <td><strong>${ord.user_name}</strong></td>
+            <td style="font-family: monospace;">${ord.order_code}</td>
+            <td><span class="badge badge-verified">${ord.seat_number}</span></td>
+            <td style="font-family: monospace; color: var(--accent-cyan);">${ord.nfc_card_id || 'Belum Terpasang'}</td>
+            <td>
+              <span class="badge ${ord.nfc_card_id ? 'badge-verified' : 'badge-pending'}">
+                ${ord.nfc_card_id ? 'PAIRED (AKTIF)' : 'PENDING PAIRING'}
+              </span>
+            </td>
+          </tr>
+        `;
+        tbody.append(tr);
+      });
+    }
+
+    function populateNfcOrderSelect() {
+      const sel = $('#nfcSelectOrder');
+      sel.empty();
+      FestationApp.state.orders.forEach(ord => {
+        sel.append(`<option value="${ord.order_code}">${ord.user_name} - ${ord.ticket_name} (${ord.order_code})</option>`);
+      });
+    }
+  </script>
+</body>
+</html>

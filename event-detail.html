@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Event - Festation Community Hub</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .detail-layout-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    @media (max-width: 992px) {
+      .detail-layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon"><i class="ri-team-fill"></i></div>
+        <span>FEST<span class="gradient-text">ATION</span></span>
+        <span class="brand-tag">COMMUNITY</span>
+      </a>
+
+      <button class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+        <i class="ri-menu-4-line"></i>
+      </button>
+
+      <div class="nav-links-wrapper">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><i class="ri-compass-3-line"></i> Agenda</a></li>
+          <li><a href="my-tickets.html" class="nav-link"><i class="ri-coupon-3-line"></i> Tiket Saya</a></li>
+          <li><a href="eo-dashboard.html" class="nav-link"><i class="ri-dashboard-3-line"></i> Dashboard Divisi</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div class="role-switcher">
+            <button class="role-btn" data-role="visitor">Anggota</button>
+            <button class="role-btn active" data-role="customer">Member</button>
+            <button class="role-btn" data-role="organizer">Host Divisi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding: 3rem 0 5rem;">
+    <div class="container">
+      <a href="index.html" style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem; font-family: 'Oswald'; text-transform: uppercase;"><i class="ri-arrow-left-line"></i> Kembali ke Agenda Komunitas</a>
+
+      <div class="detail-layout-grid">
+        
+        <div>
+          <div style="position: relative; height: clamp(250px, 40vh, 400px); border-radius: var(--border-radius-lg); overflow: hidden; margin-bottom: 2rem; border: 3px solid #000; box-shadow: 8px 8px 0px var(--accent-purple);">
+            <img id="eventHeroImg" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=80" style="width: 100%; height: 100%; object-fit: cover;">
+            <span class="badge badge-ongoing" style="position: absolute; top: 1.5rem; left: 1.5rem; font-size: 0.9rem;" id="eventCatBadge">KONSER KOMUNITAS</span>
+          </div>
+
+          <h1 id="eventDetailTitle" style="font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin-bottom: 1.2rem; line-height: 1.1;">Indie Sound Collective Fest 2026</h1>
+          
+          <div style="display: flex; gap: 1.5rem; margin-bottom: 2rem; background: var(--bg-surface-elevated); padding: 1.4rem; border-radius: var(--border-radius-md); border: 3px solid var(--glass-border); flex-wrap: wrap; box-shadow: 6px 6px 0px #000;">
+            <div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-family: 'Oswald';"><i class="ri-calendar-line"></i> Tanggal & Waktu</div>
+              <div id="eventDetailDate" style="font-weight: 700; font-family: 'Oswald'; font-size: 1.1rem; color: #fff;">15 Agustus 2026 (16:00 WIB)</div>
+            </div>
+            <div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-family: 'Oswald';"><i class="ri-map-pin-line"></i> Lokasi Venue</div>
+              <div id="eventDetailVenue" style="font-weight: 700; font-family: 'Oswald'; font-size: 1.1rem; color: #fff;">Stadion Utama Gelora Bung Karno</div>
+            </div>
+            <div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-family: 'Oswald';"><i class="ri-radar-line"></i> Radius Presensi Divisi</div>
+              <div id="eventDetailRadius" style="font-weight: 700; font-family: 'Oswald'; font-size: 1.1rem; color: var(--accent-cyan);">200 Meter</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 3rem;">
+            <h3 style="margin-bottom: 0.8rem; font-size: 1.6rem;">Tentang Event Komunitas</h3>
+            <p id="eventDetailDesc" style="color: var(--text-muted); line-height: 1.7; font-size: 1.05rem;">
+              Gathering akbar dan panggung musik kolektif band indie terkemuka se-Indonesia yang diselenggarakan oleh Komunitas Musik Festation. Nikmati panggung kreatif, booth merchandise kolektif, dan kolaborasi antar-kolektif.
+            </p>
+          </div>
+
+          <div style="background: var(--bg-surface); border: 3px solid var(--accent-cyan); border-radius: var(--border-radius-md); padding: 1.6rem; box-shadow: 8px 8px 0px #000;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+              <h3 style="font-size: 1.3rem;"><i class="ri-map-2-line" style="color: var(--accent-yellow);"></i> Peta Lokasi & Radius Presensi Member</h3>
+              <span id="coordBadge" style="font-size: 0.85rem; color: var(--text-muted); font-family: monospace;">Lat: -6.2183, Long: 106.8022</span>
+            </div>
+            <div id="map" style="height: 320px; border-radius: var(--border-radius-sm); border: 2px solid #000; z-index: 1;"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="glass-card" style="border-color: var(--primary); box-shadow: 10px 10px 0px #000;">
+            <h3 style="font-size: 1.5rem; margin-bottom: 1.2rem; border-bottom: 2px dashed var(--glass-border); padding-bottom: 0.8rem;">Pilih Kategori Pass Member</h3>
+            
+            <div class="ticket-options" style="display: flex; flex-direction: column; gap: 1.2rem; margin-bottom: 1.5rem;">
+              
+              <div class="ticket-tier-card active" data-price="750000" data-name="VIP Front Row Pass" style="background: rgba(255,0,85,0.15); border: 3px solid var(--primary); padding: 1.2rem; border-radius: var(--border-radius-sm); cursor: pointer; box-shadow: 4px 4px 0px #000;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                  <span style="font-weight: 700; font-family: 'Oswald'; font-size: 1.1rem;">VIP Front Row Pass</span>
+                  <span style="font-weight: 800; color: var(--accent-lime); font-family: 'Oswald'; font-size: 1.2rem;">Rp 750.000</span>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-muted);">Akses barisan depan, Gift Kit Komunitas, NFC Card Pairing & Fast Track.</div>
+              </div>
+
+              <div class="ticket-tier-card" data-price="350000" data-name="Pass Reguler Komunitas" style="background: var(--bg-surface-elevated); border: 2px solid var(--glass-border); padding: 1.2rem; border-radius: var(--border-radius-sm); cursor: pointer; box-shadow: 4px 4px 0px #000;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                  <span style="font-weight: 700; font-family: 'Oswald'; font-size: 1.1rem;">Pass Reguler Komunitas</span>
+                  <span style="font-weight: 800; color: var(--accent-lime); font-family: 'Oswald'; font-size: 1.2rem;">Rp 350.000</span>
+                </div>
+                <div style="font-size: 0.85rem; color: var(--text-muted);">Akses umum festival komunitas & Geolocation check-in.</div>
+              </div>
+
+            </div>
+
+            <div id="seatSelectorBox" style="background: rgba(0,255,225,0.1); border: 2px dashed var(--accent-cyan); padding: 1.2rem; border-radius: var(--border-radius-sm); margin-bottom: 1.5rem; text-align: center;">
+              <div style="font-size: 0.9rem; margin-bottom: 0.6rem; color: var(--accent-cyan); font-weight: 700; font-family: 'Oswald'; text-transform: uppercase;">
+                <i class="ri-grid-fill"></i> Event mendukung Denah Kursi
+              </div>
+              <button class="btn btn-secondary btn-sm" id="openSeatModalBtn" style="width: 100%;">
+                Pilih Nomor Kursi (<span id="selectedSeatLabel">Belum Dipilih</span>)
+              </button>
+            </div>
+
+            <div style="border-top: 2px dashed var(--glass-border); padding-top: 1rem; margin-bottom: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 1rem;">
+                <span style="color: var(--text-muted); font-family: 'Oswald'; text-transform: uppercase;">Total Kontribusi Member</span>
+                <span id="grandTotalDisplay" style="font-size: 1.6rem; font-weight: 900; color: var(--accent-lime); font-family: 'Oswald';">Rp 750.000</span>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="proceedCheckoutBtn" style="width: 100%; padding: 1rem;"><i class="ri-shopping-cart-2-line"></i> Dapatkan Pass Member</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Seat Selector Modal -->
+  <div class="modal-overlay" id="seatModal">
+    <div class="modal-card" style="max-width: 620px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.5rem;">PILIH KURSI VIP MEMBER</h3>
+        <button class="modal-close"><i class="ri-close-line"></i></button>
+      </div>
+      
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; text-align: center;">
+        Klik kursi berwarna hijau/abu untuk memilih tempat duduk Anda.
+      </p>
+
+      <div class="seat-map-container">
+        <div class="stage-bar">
+          <span class="stage-label">PANGGUNG UTAMA / STAGE</span>
+        </div>
+        <div class="seat-grid" id="seatGrid">
+        </div>
+        <div class="seat-legend">
+          <div class="legend-item"><div class="legend-dot" style="background: var(--bg-surface);"></div> Tersedia</div>
+          <div class="legend-item"><div class="legend-dot" style="background: linear-gradient(135deg, var(--primary), var(--accent-pink));"></div> Dipilih</div>
+          <div class="legend-item"><div class="legend-dot" style="background: rgba(255,255,255,0.04);"></div> Terisi</div>
+        </div>
+      </div>
+
+      <button class="btn btn-cyan" id="confirmSeatBtn" style="width: 100%;">Konfirmasi Kursi</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="assets/js/app.js"></script>
+  
+  <script>
+    let selectedTicketName = 'VIP Front Row Pass';
+    let selectedTicketPrice = 750000;
+    let selectedSeatNumber = 'A-04';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const evtId = parseInt(urlParams.get('id')) || 1;
+      const eventObj = FestationApp.state.events.find(e => e.id === evtId) || FestationApp.state.events[0];
+
+      $('#eventDetailTitle').text(eventObj.title);
+      $('#eventCatBadge').text(eventObj.category.toUpperCase());
+      $('#eventDetailDate').text(eventObj.start_date);
+      $('#eventDetailVenue').text(eventObj.venue_name);
+      $('#eventDetailRadius').text(`${eventObj.checkin_radius_meters || 200} Meter`);
+      $('#eventDetailDesc').text(eventObj.description);
+      $('#eventHeroImg').attr('src', eventObj.featured_image);
+      $('#coordBadge').text(`Lat: ${eventObj.latitude}, Long: ${eventObj.longitude}`);
+
+      const map = L.map('map').setView([eventObj.latitude, eventObj.longitude], 15);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      L.marker([eventObj.latitude, eventObj.longitude]).addTo(map)
+        .bindPopup(`<b>${eventObj.venue_name}</b><br>Batas Radius Check-In: ${eventObj.checkin_radius_meters || 200}m`)
+        .openPopup();
+
+      L.circle([eventObj.latitude, eventObj.longitude], {
+        color: '#00ffe1',
+        fillColor: '#00ffe1',
+        fillOpacity: 0.2,
+        radius: eventObj.checkin_radius_meters || 200
+      }).addTo(map);
+
+      $('.ticket-tier-card').on('click', function() {
+        $('.ticket-tier-card').css({'border-color': 'var(--glass-border)', 'background': 'var(--bg-surface-elevated)'});
+        $(this).css({'border-color': 'var(--primary)', 'background': 'rgba(255,0,85,0.15)'});
+        
+        selectedTicketName = $(this).data('name');
+        selectedTicketPrice = parseInt($(this).data('price'));
+        $('#grandTotalDisplay').text(`Rp ${selectedTicketPrice.toLocaleString('id-ID')}`);
+      });
+
+      const seatGrid = $('#seatGrid');
+      const rows = ['A', 'B', 'C', 'D'];
+      rows.forEach(r => {
+        for(let i=1; i<=8; i++) {
+          const seatCode = `${r}-0${i}`;
+          const isOcc = (r === 'A' && i === 2) || (r === 'B' && i === 5);
+          const isSel = seatCode === selectedSeatNumber;
+          
+          const seatElem = $(`<div class="seat ${isOcc ? 'occupied' : ''} ${isSel ? 'selected' : ''}" data-code="${seatCode}">${seatCode}</div>`);
+          if (!isOcc) {
+            seatElem.on('click', function() {
+              $('.seat').removeClass('selected');
+              $(this).addClass('selected');
+              selectedSeatNumber = seatCode;
+            });
+          }
+          seatGrid.append(seatElem);
+        }
+      });
+
+      $('#openSeatModalBtn').on('click', () => $('#seatModal').addClass('active'));
+      $('#confirmSeatBtn').on('click', () => {
+        $('#selectedSeatLabel').text(selectedSeatNumber);
+        $('#seatModal').removeClass('active');
+        FestationApp.showToast(`Kursi ${selectedSeatNumber} dipilih!`);
+      });
+
+      $('#proceedCheckoutBtn').on('click', () => {
+        const checkoutUrl = `checkout.html?event_id=${eventObj.id}&ticket=${encodeURIComponent(selectedTicketName)}&price=${selectedTicketPrice}&seat=${selectedSeatNumber}`;
+        window.location.href = checkoutUrl;
+      });
+    });
+  </script>
+</body>
+</html>

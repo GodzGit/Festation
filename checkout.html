@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout Pass Member - Festation Community</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2rem;
+      align-items: start;
+    }
+    @media (max-width: 992px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon"><i class="ri-team-fill"></i></div>
+        <span>FEST<span class="gradient-text">ATION</span></span>
+        <span class="brand-tag">COMMUNITY</span>
+      </a>
+
+      <button class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+        <i class="ri-menu-4-line"></i>
+      </button>
+
+      <div class="nav-links-wrapper">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><i class="ri-compass-3-line"></i> Agenda</a></li>
+          <li><a href="my-tickets.html" class="nav-link"><i class="ri-coupon-3-line"></i> Tiket Saya</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+          <span class="badge badge-verified"><i class="ri-shield-check-line"></i> MEMBER PASS GATEWAY</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding: 3rem 0 5rem;">
+    <div class="container" style="max-width: 1000px;">
+      <h2 style="margin-bottom: 1.8rem; font-size: 2.2rem;"><i class="ri-shopping-bag-3-line" style="color: var(--accent-yellow);"></i> RESERVASI PASS MEMBER EVENT</h2>
+
+      <div class="checkout-grid">
+        
+        <div>
+          <div class="glass-card" style="margin-bottom: 1.8rem; border-color: var(--glass-border); box-shadow: 6px 6px 0px #000;">
+            <h3 style="font-size: 1.4rem; margin-bottom: 1.4rem; border-bottom: 2px dashed var(--glass-border); padding-bottom: 0.8rem;">DATA MEMBER TERDAFTAR</h3>
+            
+            <form id="checkoutForm">
+              <div class="form-group">
+                <label class="form-label">Nama Lengkap Member</label>
+                <input type="text" id="custName" class="form-control" value="Budi Santoso" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Terdaftar Komunitas</label>
+                <input type="email" id="custEmail" class="form-control" value="budi@gmail.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nomor Kontak / WhatsApp</label>
+                <input type="tel" class="form-control" value="081234567890" required>
+              </div>
+            </form>
+          </div>
+
+          <div style="background: rgba(255,238,0,0.1); border: 2px solid var(--accent-yellow); padding: 1.2rem; border-radius: var(--border-radius-md); font-size: 0.95rem; color: var(--accent-yellow); display: flex; gap: 0.9rem; align-items: flex-start; box-shadow: 4px 4px 0px #000;">
+            <i class="ri-information-line" style="font-size: 1.6rem;"></i>
+            <div>
+              Pembayaran kontribusi disalurkan melalui Payment Gateway Midtrans Snap untuk mendukung operasional event komunitas kolektif. E-Ticket dengan QR Code akan terbit otomatis.
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="glass-card" style="border-color: var(--accent-cyan); box-shadow: 8px 8px 0px #000;">
+            <h3 style="font-size: 1.4rem; margin-bottom: 1.2rem; border-bottom: 2px dashed var(--glass-border); padding-bottom: 0.8rem;">RINCIAN EVENT KOLEKTIF</h3>
+            
+            <div style="margin-bottom: 1.4rem;">
+              <h4 id="summaryEventTitle" style="font-size: 1.2rem; margin-bottom: 0.4rem; color: #fff;">Indie Sound Collective Fest 2026</h4>
+              <div id="summaryTicketTier" style="font-size: 0.95rem; color: var(--accent-cyan); font-weight: 700; font-family: 'Oswald';">VIP FRONT ROW PASS</div>
+              <div id="summarySeat" style="font-size: 0.9rem; color: var(--text-muted); font-family: monospace;">KURSI: A-04</div>
+            </div>
+
+            <div style="border-top: 2px dashed var(--glass-border); padding-top: 1rem; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; font-size: 0.95rem;">
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-muted); font-family: 'Oswald'; text-transform: uppercase;">Kontribusi Event (1x)</span>
+                <span id="summaryItemPrice" style="font-family: 'Oswald'; font-weight: 700;">Rp 750.000</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-muted); font-family: 'Oswald'; text-transform: uppercase;">Infaq Komunitas Web</span>
+                <span style="font-family: 'Oswald'; font-weight: 700;">Rp 5.000</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; border-top: 2px solid var(--glass-border); padding-top: 1rem; margin-top: 0.5rem; font-weight: 800; font-size: 1.2rem;">
+                <span style="font-family: 'Oswald';">TOTAL BAYAR</span>
+                <span id="summaryTotalPrice" style="color: var(--accent-lime); font-family: 'Oswald'; font-size: 1.4rem;">Rp 755.000</span>
+              </div>
+            </div>
+
+            <button class="btn btn-cyan" id="payNowBtn" style="width: 100%; margin-top: 1.8rem; padding: 1rem;"><i class="ri-bank-card-line"></i> BAYAR VIA MIDTRANS GATEWAY</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Payment Gateway Modal Simulation -->
+  <div class="modal-overlay" id="midtransModal">
+    <div class="modal-card" style="max-width: 480px; background: #130a24; border: 3px solid var(--accent-cyan); box-shadow: 10px 10px 0px #000, 0 0 50px rgba(0,255,225,0.4);">
+      <div style="text-align: center; margin-bottom: 1.5rem; border-bottom: 2px dashed var(--glass-border); padding-bottom: 1rem;">
+        <div style="font-family: 'Oswald'; font-weight: 900; font-size: 1.6rem; letter-spacing: 0.05em; color: var(--accent-cyan);">
+          <i class="ri-shield-check-fill"></i> MIDTRANS SNAP
+        </div>
+        <div style="font-size: 0.85rem; color: var(--text-muted);">Simulator Sandbox Payment Gateway API</div>
+      </div>
+
+      <div style="background: rgba(0,0,0,0.4); padding: 1.2rem; border-radius: var(--border-radius-sm); border: 2px solid #000; margin-bottom: 1.5rem; text-align: center;">
+        <div style="font-size: 0.85rem; color: var(--text-muted); font-family: 'Oswald'; text-transform: uppercase;">SELESAIKAN PEMBAYARAN DALAM</div>
+        <div style="font-size: 2.2rem; font-weight: 900; color: var(--primary); font-family: 'Oswald';" id="payCountdown">14:59</div>
+      </div>
+
+      <h4 style="font-size: 1rem; margin-bottom: 0.8rem; color: var(--accent-yellow);">PILIH METODE PEMBAYARAN:</h4>
+      <div style="display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.8rem;">
+        
+        <label style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--bg-surface); border: 2px solid var(--glass-border); border-radius: var(--border-radius-sm); cursor: pointer; box-shadow: 4px 4px 0px #000;">
+          <div style="display: flex; align-items: center; gap: 0.7rem;">
+            <input type="radio" name="payMethod" value="QRIS" checked>
+            <span style="font-weight: 700; font-size: 0.95rem; font-family: 'Space Grotesk';">QRIS / GoPay / ShopeePay</span>
+          </div>
+          <i class="ri-qr-code-line" style="font-size: 1.4rem; color: var(--accent-lime);"></i>
+        </label>
+
+        <label style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--bg-surface); border: 2px solid var(--glass-border); border-radius: var(--border-radius-sm); cursor: pointer; box-shadow: 4px 4px 0px #000;">
+          <div style="display: flex; align-items: center; gap: 0.7rem;">
+            <input type="radio" name="payMethod" value="Virtual Account">
+            <span style="font-weight: 700; font-size: 0.95rem; font-family: 'Space Grotesk';">Bank Transfer / Virtual Account</span>
+          </div>
+          <i class="ri-bank-line" style="font-size: 1.4rem; color: var(--accent-cyan);"></i>
+        </label>
+
+      </div>
+
+      <button class="btn btn-primary" id="simSuccessPayBtn" style="width: 100%; padding: 1rem;"><i class="ri-check-double-line"></i> SIMULASIKAN PEMBAYARAN SUKSES</button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  
+  <script>
+    let checkoutData = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const evtId = parseInt(urlParams.get('event_id')) || 1;
+      const ticketName = urlParams.get('ticket') || 'VIP Front Row Pass';
+      const price = parseInt(urlParams.get('price')) || 750000;
+      const seat = urlParams.get('seat') || 'A-04';
+
+      const eventObj = FestationApp.state.events.find(e => e.id === evtId) || FestationApp.state.events[0];
+
+      checkoutData = { evtId, eventTitle: eventObj.title, ticketName, price, seat };
+
+      $('#summaryEventTitle').text(eventObj.title);
+      $('#summaryTicketTier').text(ticketName.toUpperCase());
+      $('#summarySeat').text(`NOMOR KURSI: ${seat}`);
+      $('#summaryItemPrice').text(`Rp ${price.toLocaleString('id-ID')}`);
+      $('#summaryTotalPrice').text(`Rp ${(price + 5000).toLocaleString('id-ID')}`);
+
+      $('#payNowBtn').on('click', () => {
+        $('#midtransModal').addClass('active');
+        startTimer();
+      });
+
+      $('#simSuccessPayBtn').on('click', () => {
+        const orderCode = `FEST-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+        const newOrder = {
+          id: Date.now(),
+          order_code: orderCode,
+          user_name: $('#custName').val() || 'Budi Santoso',
+          user_email: $('#custEmail').val() || 'budi@gmail.com',
+          event_id: checkoutData.evtId,
+          event_title: checkoutData.eventTitle,
+          ticket_name: checkoutData.ticketName,
+          qty: 1,
+          seat_number: checkoutData.seat,
+          total_price: checkoutData.price + 5000,
+          payment_status: 'paid',
+          qr_code: `QR-${orderCode}-${checkoutData.seat.replace('-','')}`,
+          nfc_card_id: null,
+          is_used: false,
+          checkin_method: null,
+          created_at: new Date().toLocaleString('id-ID')
+        };
+
+        FestationApp.state.orders.unshift(newOrder);
+        localStorage.setItem('festation_orders', JSON.stringify(FestationApp.state.orders));
+
+        $('#midtransModal').removeClass('active');
+        FestationApp.showToast('Pembayaran Member Sukses! Tiket terbit.');
+        
+        setTimeout(() => {
+          window.location.href = 'my-tickets.html';
+        }, 1200);
+      });
+    });
+
+    function startTimer() {
+      let duration = 899;
+      const timerDisplay = $('#payCountdown');
+      const interval = setInterval(() => {
+        const m = Math.floor(duration / 60);
+        const s = duration % 60;
+        timerDisplay.text(`${m<10?'0':''}${m}:${s<10?'0':''}${s}`);
+        if (--duration < 0) clearInterval(interval);
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

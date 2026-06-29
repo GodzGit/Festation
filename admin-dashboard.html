@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengurus Pusat - Festation Community Collective</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon"><i class="ri-team-fill"></i></div>
+        <span>FEST<span class="gradient-text">ATION</span></span>
+        <span class="brand-tag">COMMUNITY</span>
+      </a>
+
+      <button class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+        <i class="ri-menu-4-line"></i>
+      </button>
+
+      <div class="nav-links-wrapper">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><i class="ri-compass-3-line"></i> Agenda</a></li>
+          <li><a href="eo-dashboard.html" class="nav-link"><i class="ri-dashboard-3-line"></i> Dashboard Divisi</a></li>
+          <li><a href="admin-dashboard.html" class="nav-link active"><i class="ri-shield-user-line"></i> Pengurus</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div class="role-switcher">
+            <button class="role-btn" data-role="organizer">Host Divisi</button>
+            <button class="role-btn active" data-role="admin">Core Admin</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding: 2.5rem 0 5rem;">
+    <div class="container">
+      
+      <div style="margin-bottom: 2.2rem;">
+        <h2 style="font-size: 2.2rem;">PENGURUS PUSAT KOLEKTIF <span class="gradient-text">(CORE ADMIN PANEL)</span></h2>
+        <p style="color: var(--text-muted); font-size: 1rem;">Verifikasi pengajuan event divisi, kelola keanggotaan member, dan pantau ekosistem komunitas.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 2.5rem;">
+        <div class="glass-card" style="border-color: var(--glass-border); box-shadow: 6px 6px 0px #000;">
+          <div style="font-size: 0.85rem; color: var(--text-muted); font-family: 'Oswald'; text-transform: uppercase; margin-bottom: 0.4rem;">TOTAL ANGGOTA KOMUNITAS</div>
+          <div style="font-size: 2rem; font-weight: 900; color: #fff; font-family: 'Oswald';">1,420 MEMBER</div>
+          <div style="font-size: 0.8rem; color: var(--accent-cyan); margin-top: 0.4rem; font-weight: 700;">Member: 1,200 | Host Divisi: 220</div>
+        </div>
+
+        <div class="glass-card" style="border-color: var(--accent-yellow); box-shadow: 6px 6px 0px #000;">
+          <div style="font-size: 0.85rem; color: var(--text-muted); font-family: 'Oswald'; text-transform: uppercase; margin-bottom: 0.4rem;">PENGAJUAN EVENT MODERASI</div>
+          <div style="font-size: 2rem; font-weight: 900; color: var(--accent-yellow); font-family: 'Oswald';" id="adminPendingCount">1 EVENT</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem;">Membutuhkan verifikasi pengurus</div>
+        </div>
+
+        <div class="glass-card" style="border-color: var(--accent-lime); box-shadow: 6px 6px 0px #000;">
+          <div style="font-size: 0.85rem; color: var(--text-muted); font-family: 'Oswald'; text-transform: uppercase; margin-bottom: 0.4rem;">KAS KOLEKTIF KOMUNITAS (5%)</div>
+          <div style="font-size: 2rem; font-weight: 900; color: var(--accent-lime); font-family: 'Oswald';">Rp 75.250</div>
+          <div style="font-size: 0.8rem; color: var(--accent-lime); margin-top: 0.4rem; font-weight: 700;">Settled via Payment Gateway</div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="margin-bottom: 2.5rem; border-color: var(--accent-yellow); box-shadow: 8px 8px 0px #000;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem; flex-wrap: wrap; gap: 0.8rem;">
+          <h3 style="font-size: 1.4rem;"><i class="ri-checkbox-stamp-line" style="color: var(--accent-yellow);"></i> ANTREAN MODERASI EVENT DIVISI</h3>
+          <span class="badge badge-pending">VERIFIKASI PENGURUS</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>Divisi Komunitas</th>
+                <th>Judul Event</th>
+                <th>Kategori</th>
+                <th>Kapasitas</th>
+                <th>Aksi Moderasi</th>
+              </tr>
+            </thead>
+            <tbody id="adminVerificationTable">
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="glass-card" style="border-color: var(--accent-cyan); box-shadow: 8px 8px 0px #000;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.4rem; flex-wrap: wrap; gap: 1rem;">
+          <h3 style="font-size: 1.4rem;"><i class="ri-user-settings-line" style="color: var(--accent-cyan);"></i> MANAJEMEN ANGGOTA & AKSES DIVISI</h3>
+          <input type="text" class="form-control" placeholder="Cari email / nama member..." style="width: 280px; padding: 0.6rem 1rem; font-size: 0.9rem;">
+        </div>
+
+        <div class="table-responsive">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>ID Member</th>
+                <th>Nama Lengkap</th>
+                <th>Email Member</th>
+                <th>Hak Akses Komunitas</th>
+                <th>Status Keanggotaan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-family: monospace;">#MBR-001</td>
+                <td><strong>Budi Santoso</strong></td>
+                <td>budi@gmail.com</td>
+                <td><span class="badge badge-verified">Member Komunitas</span></td>
+                <td><span style="color: var(--accent-lime); font-weight: 700; font-size: 0.9rem;">Active</span></td>
+              </tr>
+              <tr>
+                <td style="font-family: monospace;">#MBR-002</td>
+                <td><strong>Divisi Musik Festation</strong></td>
+                <td>musik@festation.id</td>
+                <td><span class="badge badge-ongoing">Host Divisi</span></td>
+                <td><span style="color: var(--accent-lime); font-weight: 700; font-size: 0.9rem;">Active</span></td>
+              </tr>
+              <tr>
+                <td style="font-family: monospace;">#MBR-003</td>
+                <td><strong>Pengurus Pusat Kolektif</strong></td>
+                <td>admin@festation.id</td>
+                <td><span class="badge badge-rejected">Core Admin</span></td>
+                <td><span style="color: var(--accent-lime); font-weight: 700; font-size: 0.9rem;">Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderVerificationQueue();
+    });
+
+    function renderVerificationQueue() {
+      const tbody = $('#adminVerificationTable');
+      tbody.empty();
+
+      const pendingEvents = FestationApp.state.events.filter(e => e.status === 'pending');
+      $('#adminPendingCount').text(`${pendingEvents.length} EVENT`);
+
+      if (pendingEvents.length === 0) {
+        tbody.html('<tr><td colspan="5" style="text-align:center; color: var(--text-muted); padding: 2rem;">Tidak ada pengajuan event pending saat ini.</td></tr>');
+        return;
+      }
+
+      pendingEvents.forEach(evt => {
+        const tr = `
+          <tr>
+            <td>Divisi Bali Chapter</td>
+            <td><strong>${evt.title}</strong></td>
+            <td><span class="badge badge-ongoing">${evt.category}</span></td>
+            <td>${evt.capacity} Pax</td>
+            <td>
+              <button class="btn btn-cyan btn-sm" onclick="approveEvent(${evt.id})"><i class="ri-check-line"></i> Verifikasi (Setujui)</button>
+              <button class="btn btn-secondary btn-sm" onclick="rejectEvent(${evt.id})" style="color: var(--primary);"><i class="ri-close-line"></i> Tolak</button>
+            </td>
+          </tr>
+        `;
+        tbody.append(tr);
+      });
+    }
+
+    function approveEvent(id) {
+      const evt = FestationApp.state.events.find(e => e.id === id);
+      if (evt) {
+        evt.status = 'verified';
+        localStorage.setItem('festation_events', JSON.stringify(FestationApp.state.events));
+        renderVerificationQueue();
+        FestationApp.showToast(`Event "${evt.title}" BERHASIL Diverifikasi Pengurus Pusat!`);
+      }
+    }
+
+    function rejectEvent(id) {
+      const evt = FestationApp.state.events.find(e => e.id === id);
+      if (evt) {
+        evt.status = 'rejected';
+        localStorage.setItem('festation_events', JSON.stringify(FestationApp.state.events));
+        renderVerificationQueue();
+        FestationApp.showToast(`Pengajuan event "${evt.title}" ditolak.`, 'danger');
+      }
+    }
+  </script>
+</body>
+</html>

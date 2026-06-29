@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiket Saya - Festation Community Hub</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="container navbar-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon"><i class="ri-team-fill"></i></div>
+        <span>FEST<span class="gradient-text">ATION</span></span>
+        <span class="brand-tag">COMMUNITY</span>
+      </a>
+
+      <button class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+        <i class="ri-menu-4-line"></i>
+      </button>
+
+      <div class="nav-links-wrapper">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link"><i class="ri-compass-3-line"></i> Agenda</a></li>
+          <li><a href="my-tickets.html" class="nav-link active"><i class="ri-coupon-3-line"></i> Tiket Saya</a></li>
+          <li><a href="eo-dashboard.html" class="nav-link"><i class="ri-dashboard-3-line"></i> Dashboard Divisi</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <div class="role-switcher">
+            <button class="role-btn" data-role="visitor">Anggota</button>
+            <button class="role-btn active" data-role="customer">Member</button>
+            <button class="role-btn" data-role="organizer">Host Divisi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main style="padding: 3rem 0 5rem;">
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h2 style="font-size: 2.2rem;">DOMPET TIKET <span class="gradient-text">MEMBER KOMUNITAS</span></h2>
+          <p style="color: var(--text-muted); font-size: 1rem;">Daftar e-ticket aktif Anda. Lakukan presensi Geolocation atau tunjukkan QR/NFC saat di venue.</p>
+        </div>
+      </div>
+
+      <div id="ticketWalletList" style="display: flex; flex-direction: column; gap: 1.8rem;">
+      </div>
+    </div>
+  </main>
+
+  <!-- Printable Ticket Modal View -->
+  <div class="modal-overlay" id="printTicketModal">
+    <div class="modal-card printable-ticket" style="max-width: 680px; background: #0c0617; border: 3px solid var(--accent-cyan); box-shadow: 10px 10px 0px #000, 0 0 50px rgba(0,255,225,0.3);">
+      <div class="modal-header no-print">
+        <h3 style="font-size: 1.4rem;"><i class="ri-printer-line"></i> PREVIEW & CETAK TIKET FISIK (PDF)</h3>
+        <button class="modal-close"><i class="ri-close-line"></i></button>
+      </div>
+
+      <div style="border: 3px dashed var(--glass-border); padding: 2rem; border-radius: var(--border-radius-md); position: relative; background: var(--bg-surface);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--glass-border); padding-bottom: 1.2rem; margin-bottom: 1.4rem; flex-wrap: wrap; gap: 0.8rem;">
+          <div>
+            <div style="font-family: 'Oswald'; font-weight: 900; font-size: 1.8rem; letter-spacing: 0.05em; color: var(--accent-yellow);">FESTATION COMMUNITY PASS</div>
+            <div style="font-size: 0.85rem; color: var(--accent-cyan); font-weight: 700; font-family: monospace;" id="modalOrderCode">ORDER #FEST-2026-8891</div>
+          </div>
+          <span class="badge badge-verified">OFFICIAL MEMBER TICKET</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 160px; gap: 1.8rem; align-items: center;">
+          <div>
+            <h2 id="modalEventTitle" style="font-size: 1.5rem; margin-bottom: 1rem; color: #fff;">Indie Sound Collective Fest 2026</h2>
+            <div style="font-size: 0.95rem; color: var(--text-muted); display: flex; flex-direction: column; gap: 0.5rem;">
+              <div><strong style="color: #fff; font-family: 'Oswald';">PEMEGANG TIKET:</strong> <span id="modalCustName">Budi Santoso</span></div>
+              <div><strong style="color: #fff; font-family: 'Oswald';">KATEGORI PASS:</strong> <span id="modalTicketTier" style="color: var(--accent-lime); font-weight: 700; font-family: 'Oswald';">VIP Front Row Pass</span></div>
+              <div><strong style="color: #fff; font-family: 'Oswald';">NOMOR KURSI:</strong> <span id="modalSeatNum" style="font-family: 'Oswald'; color: var(--accent-yellow);">A-04</span></div>
+              <div><strong style="color: #fff; font-family: 'Oswald';">STATUS CHECK-IN:</strong> <span id="modalCheckStatus" style="color: var(--accent-cyan);">Belum Check-in</span></div>
+              <div><strong style="color: #fff; font-family: 'Oswald';">NFC TAG PAIRED:</strong> <span id="modalNfcStatus" style="color: var(--primary); font-family: monospace;">NFC-TAG-VIP-8891</span></div>
+            </div>
+          </div>
+
+          <div style="text-align: center;">
+            <div id="qrCodeSvgBox"></div>
+            <div style="font-size: 0.75rem; font-family: monospace; color: var(--text-muted); margin-top: 0.5rem;" id="modalRawQrCode">QR-FEST-8891-A04</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.8rem; padding-top: 1.2rem; border-top: 2px dashed var(--glass-border); text-align: center;">
+          <div style="font-family: monospace; letter-spacing: 0.35em; font-size: 1.4rem; background: #fff; color: #000; padding: 0.6rem; border-radius: 6px; font-weight: bold; display: inline-block; border: 2px solid #000;">
+            ||||| ||| ||||||| |||| |||||| |||||
+          </div>
+          <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; font-family: 'Oswald'; uppercase">HARAP TUNJUKKAN KODE QR ATAU TAP KARTU NFC SAAT CHECK-IN DI VENUE</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.8rem; text-align: right;" class="no-print">
+        <button class="btn btn-primary" onclick="window.print()"><i class="ri-printer-fill"></i> CETAK TIKET (PDF)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Geolocation Presence Check-In -->
+  <div class="modal-overlay" id="geoCheckinModal">
+    <div class="modal-card" style="max-width: 540px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.5rem;"><i class="ri-map-pin-user-line" style="color: var(--accent-cyan);"></i> DETEKSI PRESENSI GEOLOCATION</h3>
+        <button class="modal-close"><i class="ri-close-line"></i></button>
+      </div>
+      
+      <div style="background: var(--bg-surface); border: 2px solid var(--glass-border); padding: 1.4rem; border-radius: var(--border-radius-md); margin-bottom: 1.5rem; box-shadow: 4px 4px 0px #000;">
+        <div style="font-size: 0.8rem; color: var(--text-muted); font-family: 'Oswald'; text-transform: uppercase;">EVENT VENUE KOLEKTIF</div>
+        <h4 id="geoEvtTitle" style="font-size: 1.2rem; margin-bottom: 0.4rem; color: #fff;">Indie Sound Collective Fest 2026</h4>
+        <div style="font-size: 0.95rem; color: var(--accent-cyan);" id="geoVenueName"><i class="ri-map-pin-line"></i> Stadion Utama Gelora Bung Karno</div>
+        <div style="margin-top: 1rem; font-size: 0.85rem; background: rgba(0,255,225,0.15); padding: 0.5rem 1rem; border-radius: 8px; display: inline-block; color: var(--accent-cyan); font-weight: 700; font-family: 'Oswald'; border: 1px solid var(--accent-cyan);">
+          <i class="ri-radar-line"></i> BATAS RADIUS MAKSIMAL DIVISI: <span id="geoRadiusLimit">200</span> METER
+        </div>
+      </div>
+
+      <div id="geoDistanceBox" style="text-align: center; padding: 1.8rem; background: var(--bg-surface); border: 3px dashed var(--accent-purple); border-radius: var(--border-radius-md); margin-bottom: 1.5rem; box-shadow: 4px 4px 0px #000;">
+        <i class="ri-compass-disc-line" style="font-size: 3rem; color: var(--accent-yellow); animation: nfcPulse 1.8s infinite;"></i>
+        <div style="font-size: 1rem; margin: 0.6rem 0 0.3rem; font-weight: 700; font-family: 'Oswald'; text-transform: uppercase;">KLIK TOMBOL DI BAWAH UNTUK DETEKSI JARAK GPS</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted);">Sistem akan menghitung jarak koordinat presisi Anda ke lokasi venue.</div>
+      </div>
+
+      <div style="display: flex; gap: 0.8rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+        <button class="btn btn-secondary btn-sm" id="btnSimulateInsideGps" style="flex-grow: 1; border-color: var(--accent-lime); color: var(--accent-lime);">
+          <i class="ri-map-pin-check-line"></i> GPS Di Dalam Radius (45m)
+        </button>
+        <button class="btn btn-secondary btn-sm" id="btnSimulateOutsideGps" style="flex-grow: 1; border-color: var(--primary); color: var(--primary);">
+          <i class="ri-map-pin-warning-line"></i> GPS Di Luar Radius (850m)
+        </button>
+      </div>
+
+      <button class="btn btn-cyan" id="btnConfirmGeoCheckin" style="width: 100%; padding: 1rem;" disabled>
+        <i class="ri-checkbox-circle-line"></i> KONFIRMASI PRESENSI GEOLOCATION
+      </button>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="assets/js/app.js"></script>
+  
+  <script>
+    let activeGeoOrderCode = null;
+    let detectedDistanceMeters = null;
+    let currentEvtRadius = 200;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTickets();
+
+      $('#btnSimulateInsideGps').on('click', () => {
+        detectedDistanceMeters = 45;
+        updateGeoResultDisplay();
+      });
+
+      $('#btnSimulateOutsideGps').on('click', () => {
+        detectedDistanceMeters = 850;
+        updateGeoResultDisplay();
+      });
+
+      $('#btnConfirmGeoCheckin').on('click', () => {
+        const ord = FestationApp.state.orders.find(o => o.order_code === activeGeoOrderCode);
+        if (ord) {
+          ord.is_used = true;
+          ord.checkin_method = 'Geolocation Presensi';
+          localStorage.setItem('festation_orders', JSON.stringify(FestationApp.state.orders));
+          renderTickets();
+          $('#geoCheckinModal').removeClass('active');
+          FestationApp.showToast(`Presensi Geolocation Sukses! Terdeteksi pada jarak ${detectedDistanceMeters}m dari venue.`);
+        }
+      });
+    });
+
+    function renderTickets() {
+      const wallet = $('#ticketWalletList');
+      wallet.empty();
+
+      const orders = FestationApp.state.orders;
+      if (orders.length === 0) {
+        wallet.html('<div class="glass-card" style="text-align: center; padding: 3rem; color: var(--text-muted); font-size: 1.1rem;">Belum ada tiket yang dibeli. <a href="index.html" style="color: var(--accent-cyan);">Beli tiket sekarang</a></div>');
+        return;
+      }
+
+      orders.forEach(ord => {
+        const evt = FestationApp.state.events.find(e => e.id === ord.event_id) || FestationApp.state.events[0];
+        const itemHtml = `
+          <div class="glass-card" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; border-color: var(--glass-border);">
+            <div style="display: flex; gap: 1.4rem; align-items: center;">
+              <div style="width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(135deg, var(--accent-yellow), var(--primary)); border: 2px solid #000; box-shadow: 4px 4px 0px var(--accent-cyan); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: #000;">
+                <i class="ri-ticket-2-fill"></i>
+              </div>
+              <div>
+                <div style="font-size: 0.85rem; color: var(--accent-cyan); font-weight: 700; font-family: monospace;">${ord.order_code}</div>
+                <h3 style="font-size: 1.3rem; margin: 0.2rem 0; color: #fff;">${ord.event_title}</h3>
+                <div style="font-size: 0.9rem; color: var(--text-muted);">
+                  Tipe: <strong style="color: #fff; font-family: 'Oswald';">${ord.ticket_name}</strong> | Kursi: <strong style="color: var(--accent-lime); font-family: 'Oswald';">${ord.seat_number}</strong>
+                </div>
+                ${ord.nfc_card_id ? `<div style="font-size: 0.85rem; color: var(--primary); font-weight: 700; margin-top: 0.2rem;"><i class="ri-rfid-line"></i> NFC Paired: ${ord.nfc_card_id}</div>` : ''}
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;">
+              <span class="badge ${ord.is_used ? 'badge-pending' : 'badge-verified'}">
+                <i class="${ord.is_used ? 'ri-check-line' : 'ri-coupon-line'}"></i> ${ord.is_used ? `Sudah Check-in (${ord.checkin_method||'Gate'})` : 'Aktif (Lunas)'}
+              </span>
+              
+              ${!ord.is_used ? `
+                <button class="btn btn-cyan btn-sm" onclick="openGeoCheckinModal('${ord.order_code}')">
+                  <i class="ri-map-pin-user-fill"></i> Presensi Geolocation
+                </button>
+              ` : ''}
+
+              <button class="btn btn-secondary btn-sm" onclick="openPrintModal('${ord.order_code}')">
+                <i class="ri-qr-code-line"></i> Tiket Physical
+              </button>
+            </div>
+          </div>
+        `;
+        wallet.append(itemHtml);
+      });
+    }
+
+    function openGeoCheckinModal(orderCode) {
+      activeGeoOrderCode = orderCode;
+      const ord = FestationApp.state.orders.find(o => o.order_code === orderCode);
+      const evt = FestationApp.state.events.find(e => e.id === ord.event_id) || FestationApp.state.events[0];
+      
+      currentEvtRadius = evt.checkin_radius_meters || 200;
+
+      $('#geoEvtTitle').text(ord.event_title);
+      $('#geoVenueName').html(`<i class="ri-map-pin-line"></i> ${evt.venue_name}`);
+      $('#geoRadiusLimit').text(currentEvtRadius);
+
+      detectedDistanceMeters = null;
+      $('#geoDistanceBox').html(`
+        <i class="ri-compass-disc-line" style="font-size: 3rem; color: var(--accent-yellow); animation: nfcPulse 1.8s infinite;"></i>
+        <div style="font-size: 1rem; margin: 0.6rem 0 0.3rem; font-weight: 700; font-family: 'Oswald'; text-transform: uppercase;">KLIK TOMBOL DI BAWAH UNTUK DETEKSI JARAK GPS</div>
+        <div style="font-size: 0.85rem; color: var(--text-muted);">Sistem akan menghitung jarak koordinat presisi Anda ke lokasi venue.</div>
+      `);
+      $('#btnConfirmGeoCheckin').prop('disabled', true);
+      $('#geoCheckinModal').addClass('active');
+    }
+
+    function updateGeoResultDisplay() {
+      const isInside = detectedDistanceMeters <= currentEvtRadius;
+      const box = $('#geoDistanceBox');
+      
+      if (isInside) {
+        box.html(`
+          <div style="font-size: 2.5rem; font-weight: 900; color: var(--accent-lime); font-family: 'Oswald';">${detectedDistanceMeters} METER</div>
+          <div style="font-size: 1rem; color: var(--accent-lime); font-weight: 700; margin-top: 0.3rem; font-family: 'Oswald'; text-transform: uppercase;"><i class="ri-checkbox-circle-fill"></i> DI DALAM RADIUS PRESENSI!</div>
+          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">Lokasi Anda memenuhi batas radius maksimal Divisi (${currentEvtRadius}m).</div>
+        `);
+        $('#btnConfirmGeoCheckin').prop('disabled', false);
+      } else {
+        box.html(`
+          <div style="font-size: 2.5rem; font-weight: 900; color: var(--primary); font-family: 'Oswald';">${detectedDistanceMeters} METER</div>
+          <div style="font-size: 1rem; color: var(--primary); font-weight: 700; margin-top: 0.3rem; font-family: 'Oswald'; text-transform: uppercase;"><i class="ri-error-warning-fill"></i> DI LUAR RADIUS CHECK-IN!</div>
+          <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem;">Jarak Anda (${detectedDistanceMeters}m) melebihi batas radius yang ditentukan Divisi (${currentEvtRadius}m). Silakan mendekat ke venue.</div>
+        `);
+        $('#btnConfirmGeoCheckin').prop('disabled', true);
+      }
+    }
+
+    function openPrintModal(orderCode) {
+      const ord = FestationApp.state.orders.find(o => o.order_code === orderCode);
+      if (!ord) return;
+
+      $('#modalOrderCode').text(`ORDER #${ord.order_code}`);
+      $('#modalEventTitle').text(ord.event_title);
+      $('#modalCustName').text(ord.user_name);
+      $('#modalTicketTier').text(ord.ticket_name);
+      $('#modalSeatNum').text(ord.seat_number);
+      $('#modalCheckStatus').text(ord.is_used ? `Sudah Check-in (${ord.checkin_method||'Gate'})` : 'Belum Check-in');
+      $('#modalNfcStatus').text(ord.nfc_card_id || 'Belum Terdaftar');
+      $('#modalRawQrCode').text(ord.qr_code);
+
+      $('#qrCodeSvgBox').html(FestationApp.generateQRCodeSVG(ord.qr_code));
+      $('#printTicketModal').addClass('active');
+    }
+  </script>
+</body>
+</html>
